@@ -1,5 +1,5 @@
-// CampusEvents — HTTP request handler and server factory.
-// Deliberately dependency-free: runs anywhere with Node.js 20+.
+// LANE: bad-health — unit tests pass, but /health returns 500. Only the
+// post-deploy smoke test should catch this before production.
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
@@ -24,12 +24,11 @@ export function createApp() {
     };
 
     try {
-      // Liveness/health endpoint. The pipeline smoke tests depend on this.
+      // BROKEN: health endpoint returns 500 (e.g., a bad deploy shipped this).
       if (req.method === "GET" && url.pathname === "/health") {
-        return send(200, { status: "ok", uptime: process.uptime() });
+        return send(500, { status: "error" });
       }
 
-      // List events, optionally filtered by ?q=
       if (req.method === "GET" && url.pathname === "/api/events") {
         const events = loadEvents();
         const q = (url.searchParams.get("q") || "").toLowerCase();
@@ -39,7 +38,6 @@ export function createApp() {
         return send(200, { count: filtered.length, events: filtered });
       }
 
-      // Single event by id
       const match = url.pathname.match(/^\/api\/events\/(\d+)$/);
       if (req.method === "GET" && match) {
         const event = loadEvents().find((e) => e.id === Number(match[1]));
@@ -47,7 +45,6 @@ export function createApp() {
         return send(200, event);
       }
 
-      // Homepage
       if (req.method === "GET" && url.pathname === "/") {
         const html = readFileSync(INDEX_FILE, "utf8");
         return send(200, html, "text/html");
