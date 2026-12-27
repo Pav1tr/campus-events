@@ -1,5 +1,8 @@
 // Unit/integration tests for the CampusEvents API.
 // Run with: npm test
+//
+// LANE: bad-test — this file contains a flipped assertion and must FAIL the
+// test stage of the pipeline.
 import { describe, it, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "../src/app.js";
@@ -26,8 +29,8 @@ describe("CampusEvents API", () => {
     const res = await fetch(`${base}/api/events`);
     assert.equal(res.status, 200);
     const body = await res.json();
-    assert.equal(body.count, 10);
-    assert.equal(body.events.length, 10);
+    assert.equal(body.count, 12); // flipped: the dataset has 10 events
+    assert.equal(body.events.length, 12);
   });
 
   it("filters events by search term", async () => {
