@@ -1,5 +1,5 @@
-// CampusEvents — HTTP request handler and server factory.
-// Deliberately dependency-free: runs anywhere with Node.js 20+.
+// LANE: good-feature — adds a /api/categories endpoint. Lint, tests, build,
+// smoke tests and the deploy must all succeed for this lane.
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
@@ -24,12 +24,16 @@ export function createApp() {
     };
 
     try {
-      // Liveness/health endpoint. The pipeline smoke tests depend on this.
       if (req.method === "GET" && url.pathname === "/health") {
         return send(200, { status: "ok", uptime: process.uptime() });
       }
 
-      // List events, optionally filtered by ?q=
+      // NEW: list all distinct event categories.
+      if (req.method === "GET" && url.pathname === "/api/categories") {
+        const categories = [...new Set(loadEvents().map((e) => e.category))].sort();
+        return send(200, { count: categories.length, categories });
+      }
+
       if (req.method === "GET" && url.pathname === "/api/events") {
         const events = loadEvents();
         const q = (url.searchParams.get("q") || "").toLowerCase();
@@ -39,7 +43,6 @@ export function createApp() {
         return send(200, { count: filtered.length, events: filtered });
       }
 
-      // Single event by id
       const match = url.pathname.match(/^\/api\/events\/(\d+)$/);
       if (req.method === "GET" && match) {
         const event = loadEvents().find((e) => e.id === Number(match[1]));
@@ -47,7 +50,6 @@ export function createApp() {
         return send(200, event);
       }
 
-      // Homepage
       if (req.method === "GET" && url.pathname === "/") {
         const html = readFileSync(INDEX_FILE, "utf8");
         return send(200, html, "text/html");
