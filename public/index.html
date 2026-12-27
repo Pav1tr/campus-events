@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CampusEvents — Festival Events Board</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 720px; padding: 0 1rem; }
+    h1 { margin-bottom: 0.25rem; }
+    .sub { color: #666; margin-top: 0; }
+    li { margin: 0.5rem 0; }
+    .tag { font-size: 0.75rem; background: #eef; border-radius: 4px; padding: 2px 6px; margin-left: 6px; }
+    #error { color: #b00; }
+  </style>
+</head>
+<body>
+  <h1>CampusEvents</h1>
+  <p class="sub">Festival week, 4–6 December 2026 · Live from the <code>/api/events</code> endpoint</p>
+  <ul id="list"><li>Loading…</li></ul>
+  <p id="error"></p>
+  <script>
+    fetch("/api/events")
+      .then((r) => r.json())
+      .then((data) => {
+        const list = document.getElementById("list");
+        list.innerHTML = "";
+        for (const e of data.events) {
+          const li = document.createElement("li");
+          li.innerHTML = `<strong>${e.title}</strong><span class="tag">${e.category}</span><br>` +
+            `<small>${e.venue} · ${new Date(e.start).toLocaleString()} · ${e.seats} seats</small>`;
+          list.appendChild(li);
+        }
+      })
+      .catch(() => {
+        document.getElementById("error").textContent = "Could not load events. Is the API running?";
+      });
+  </script>
+</body>
+</html>

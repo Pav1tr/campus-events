@@ -1,0 +1,12 @@
+[
+  { "id": 1,  "title": "Opening Ceremony & Keynote",            "category": "Ceremony",  "venue": "LT-1",        "start": "2026-12-04T09:00:00+05:30", "seats": 400 },
+  { "id": 2,  "title": "Robotics Workshop: Line Following",     "category": "Workshop",  "venue": "Lab A-203",   "start": "2026-12-04T11:00:00+05:30", "seats": 30  },
+  { "id": 3,  "title": "Capture The Flag: Beginner Round",      "category": "Contest",   "venue": "CS Seminar",  "start": "2026-12-04T14:00:00+05:30", "seats": 60  },
+  { "id": 4,  "title": "Acoustic Night",                        "category": "Cultural",  "venue": "Open Air",    "start": "2026-12-04T19:00:00+05:30", "seats": 500 },
+  { "id": 5,  "title": "Startup Pitch Fest",                    "category": "Business",  "venue": "Incubation",  "start": "2026-12-05T10:00:00+05:30", "seats": 120 },
+  { "id": 6,  "title": "AI in Agriculture Panel",               "category": "Talk",      "venue": "LT-2",        "start": "2026-12-05T12:00:00+05:30", "seats": 200 },
+  { "id": 7,  "title": "Robotics Workshop: Drone Basics",       "category": "Workshop",  "venue": "Lab B-104",   "start": "2026-12-05T14:00:00+05:30", "seats": 25  },
+  { "id": 8,  "title": "Campus 5K Run",                         "category": "Sports",    "venue": "Athletics",   "start": "2026-12-05T17:00:00+05:30", "seats": 150 },
+  { "id": 9,  "title": "Hackathon Kickoff",                     "category": "Contest",   "venue": "Innovation Hub", "start": "2026-12-05T20:00:00+05:30", "seats": 200 },
+  { "id": 10, "title": "Closing Ceremony & Awards",             "category": "Ceremony",  "venue": "LT-1",        "start": "2026-12-06T16:00:00+05:30", "seats": 400 }
+]
